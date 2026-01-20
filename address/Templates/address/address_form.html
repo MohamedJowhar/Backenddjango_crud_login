@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Address</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+<div class="max-w-lg mx-auto bg-white shadow-lg rounded-lg p-6">
+  
+  <!-- HEADER -->
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">
+    {% if form.instance.pk %}
+      Edit Address
+    {% else %}
+      Add New Address
+    {% endif %}
+  </h2>
+
+  <!-- FORM -->
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="block text-gray-700 font-semibold mb-1" for="{{ form.name.id_for_label }}">Name</label>
+      {{ form.name }}
+      {% if form.name.errors %}
+        <p class="text-red-500 text-sm mt-1">{{ form.name.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-semibold mb-1" for="{{ form.street.id_for_label }}">Street</label>
+      {{ form.street }}
+      {% if form.street.errors %}
+        <p class="text-red-500 text-sm mt-1">{{ form.street.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-semibold mb-1" for="{{ form.city.id_for_label }}">City</label>
+      {{ form.city }}
+      {% if form.city.errors %}
+        <p class="text-red-500 text-sm mt-1">{{ form.city.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div class="flex justify-between items-center mt-6">
+      <a href="{% url 'address_list' %}" class="text-gray-600 hover:text-gray-800">Cancel</a>
+      <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded shadow">
+        {% if form.instance.pk %} Update {% else %} Save {% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+</body>
+</html>
