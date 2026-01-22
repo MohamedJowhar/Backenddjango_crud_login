@@ -13,7 +13,7 @@ from .models import Address
 class AddressForm(forms.ModelForm):
     class Meta:
         model = Address
-        fields = ['name', 'street', 'city']
+        fields = [ 'name', 'street', 'city']
         # Apply Tailwind classes directly using widgets
         widgets = {
             'name': forms.TextInput(attrs={

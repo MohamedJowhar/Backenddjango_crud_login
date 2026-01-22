@@ -130,8 +130,23 @@ def user_login(request):
             messages.error(request, "User not found!")
 
     return render(request, 'address/login.html')
+
+
+# Logout view
 def user_logout(request):
     # Clear all session data
     request.session.flush()
     messages.success(request, "You have logged out successfully.")
     return redirect('user_login')  #
+
+
+
+# 
+from rest_framework import viewsets
+
+from .models import Address
+from .serializers import AddressSerializer
+class AddressViewSet(viewsets.ModelViewSet):
+    queryset = Address.objects.all()
+    serializer_class = AddressSerializer
+# ViewSet for Address model to provide API endpoints

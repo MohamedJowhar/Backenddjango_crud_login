@@ -34,6 +34,7 @@
     <table class="min-w-full bg-white border border-gray-200 rounded">
       <thead>
         <tr class="bg-gray-100 text-gray-600 uppercase text-sm leading-normal">
+          <th class="py-3 px-6 text-left">ID</th>
           <th class="py-3 px-6 text-left">Name</th>
           <th class="py-3 px-6 text-left">City</th>
           <th class="py-3 px-6 text-left">Street</th>
@@ -43,6 +44,7 @@
       <tbody class="text-gray-700 text-sm font-light">
         {% for a in addresses %}
         <tr class="border-b border-gray-200 hover:bg-gray-50">
+           <td class="py-3 px-6 text-left">{{ a.id }}</td>
           <td class="py-3 px-6 text-left">{{ a.name }}</td>
           <td class="py-3 px-6 text-left">{{ a.city }}</td>
           <td class="py-3 px-6 text-left">{{ a.street }}</td>
